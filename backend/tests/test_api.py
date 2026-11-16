@@ -53,10 +53,8 @@ class RedisStub:
 def patch_redis(monkeypatch):
     redis = RedisStub()
 
-    async def _get_redis():
-        return redis
-
-    monkeypatch.setattr("app.redis_client.get_redis", _get_redis)
+    # Routers import get_redis by name, so patch the cached client it returns.
+    monkeypatch.setattr("app.redis_client._redis", redis)
     yield
 
 
